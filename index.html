@@ -1,75 +1,167 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Virtual Room with A-Frame</title>
-<script src="https://aframe.io/releases/1.6.0/aframe.min.js">
-</script>
-<style>body{margin:0}#panel{position:fixed;z-index:9999;top:8px;left:8px;right:8px;background:#182c31;color:white;padding:8px;border-radius:8px;font:14px Arial}button{padding:8px;margin:2px;border:0;border-radius:4px;cursor:pointer}button[hidden],span[hidden]{display:none!important}#status{display:inline-block;margin:6px}</style>
-</head>
-<body>
-<div id="panel">
-<span id="design">
-<button onclick="preset('A')">A | Terracotta + Sand</button>
-<button onclick="preset('B')">B | Petrol + Sage</button>
-<button onclick="color('#B65D48')">Terracotta</button>
-<button onclick="color('#32677A')">Petrol</button>
-<button onclick="moveChair(-1.25)">Layout A</button>
-<button onclick="moveChair(1.25)">Layout B</button>
-<button onclick="wall('#E8DCC8')">Sand wall</button>
-<button onclick="wall('#A8BBA2')">Sage wall</button>
-<button onclick="resetRoom()">Reset</button>
-</span>
-<button id="enter">Enter VR</button>
-<button id="exit" hidden>Exit VR</button>
-<button id="recenter" hidden>Recenter</button>
-<span id="status">Normal view</span>
-</div>
-<a-scene vr-mode-ui="enabled:false" background="color: #D9E8F0">
-<a-box position="0 -0.05 -2" width="5" height="0.1" depth="4" color="#D8C2A8">
-</a-box>
-<a-box id="backWall" position="0 1.5 -4" width="5" height="3" depth="0.1" color="#E7DFD2">
-</a-box>
-<a-box position="-2.5 1.5 -2" width="0.1" height="3" depth="4" color="#C5D0C9">
-</a-box>
-<a-box position="2.5 1.5 -2" width="0.1" height="3" depth="4" color="#C5D0C9">
-</a-box>
-<a-entity id="chair" position="0 0 -2">
-<a-box position="0 0.5 0" width="1" height="0.1" depth="1" class="chairColor" color="#D94B45">
-</a-box>
-<a-box position="0 1 -0.45" width="1" height="1" depth="0.1" class="chairColor" color="#D94B45">
-</a-box>
-<a-box position="-0.4 0.25 -0.4" width="0.1" height="0.5" depth="0.1" color="#C93F39">
-</a-box>
-<a-box position="0.4 0.25 -0.4" width="0.1" height="0.5" depth="0.1" color="#C93F39">
-</a-box>
-<a-box position="-0.4 0.25 0.4" width="0.1" height="0.5" depth="0.1" color="#C93F39">
-</a-box>
-<a-box position="0.4 0.25 0.4" width="0.1" height="0.5" depth="0.1" color="#C93F39">
-</a-box>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Room Studio | Habiba Ehab Hosny</title>
+<script src="https://aframe.io/releases/1.6.0/aframe.min.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#182923;font:14px Arial,sans-serif}#panel{position:fixed;z-index:9999;top:max(8px,env(safe-area-inset-top));left:9px;right:9px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:rgba(27,43,36,.96);color:#f9f4ec;padding:10px 13px;border:1px solid #a9b6a5;border-radius:11px;box-shadow:0 4px 20px #0004}#title{font-weight:700;letter-spacing:.07em;white-space:nowrap}#title small{display:block;font-size:11px;color:#cdd9ca;letter-spacing:0}#design{display:flex;gap:5px;flex-wrap:wrap;align-items:center}button{font:600 12px Arial;padding:9px 12px;border:1px solid #97a99a;border-radius:6px;background:#f4efe6;color:#293a2e;cursor:pointer;touch-action:manipulation}button:hover{background:#dddcc7}button.active{background:#b65d48;color:white;border-color:#f1d1b8}button[data-preset="B"].active{background:#32677a;color:white}button[hidden],span[hidden],div[hidden]{display:none!important}#enter{background:#d9c19e;color:#25382a;border:0}#status{font-size:11px;color:#f2ecd6;max-width:240px;margin-left:auto}#status[data-error="true"]{color:#ffd9a1}#detail{font-size:11px;line-height:1.2;color:#d1daca;border-left:1px solid #869787;padding-left:10px}.footer{position:fixed;bottom:12px;left:12px;padding:7px 11px;border-radius:6px;background:#1d2d25d9;color:white;z-index:9000;font-size:11px}body.vr #panel{right:auto;max-width:96vw;padding:5px}body.vr #title,body.vr .footer,body.vr #detail{display:none}body.vr #status{margin-left:0}@media(max-width:650px){#panel{gap:5px;padding:8px}#title small{display:none}#design{gap:4px;width:100%}button{padding:8px 9px;font-size:11px}#detail{display:none}#status{margin-left:0;max-width:100%}.footer{bottom:6px;font-size:10px}}
+</style></head><body>
+<div id="panel"><span id="title">ROOM STUDIO<small>Week 08 • Interactive interior</small></span><div id="design">
+<button data-preset="A" onclick="preset('A')">A · Warm</button><button data-preset="B" onclick="preset('B')">B · Calm</button>
+<button onclick="color('#B65D48')">Terracotta</button><button onclick="color('#32677A')">Petrol</button><button onclick="moveChair(-1.25)">Layout A</button><button onclick="moveChair(1.25)">Layout B</button>
+<button onclick="wall('#E8DCC8')">Sand wall</button><button onclick="wall('#A8BBA2')">Sage wall</button><button id="lightBtn" onclick="toggleLight()">Evening</button><button id="rugBtn" onclick="toggleRug()">Hide rug</button><button onclick="resetRoom()">Reset</button></div>
+<button id="enter" disabled>Enter VR</button><button id="exit" hidden>Exit VR</button><button id="recenter" hidden>Recenter</button><span id="detail">Choose A or B</span><span id="status" aria-live="polite">Loading scene...</span></div>
+<div class="footer">Habiba Ehab Hosny • ID 36 • VR 5133 • Mouse / drag to look • WASD to move</div>
+<a-scene renderer="colorManagement:true; antialias:true" vr-mode-ui="enabled:false" background="color: #D9E8F0">
+<a-light id="ambient" type="ambient" intensity="0.70" color="#F7EEDA"></a-light><a-light id="key" type="directional" intensity="1.06" color="#FFF6E8" position="-2 5 2"></a-light><a-light type="directional" intensity="0.25" color="#D0E3F0" position="4 2 -1"></a-light>
+<a-box data-part="floor" position="0 -0.045 -2" rotation="0 0 0" material="color:#C9AE91; roughness:0.86; metalness:0" width="5" height="0.09" depth="4"></a-box>
+<a-box data-part="plank-01" position="-2.115 0.003 -2" rotation="0 0 0" material="color:#BFA081; roughness:0.86; metalness:0" width="0.012" height="0.004" depth="3.96"></a-box>
+<a-box data-part="plank-02" position="-1.731 0.003 -2" rotation="0 0 0" material="color:#BFA081; roughness:0.86; metalness:0" width="0.012" height="0.004" depth="3.96"></a-box>
+<a-box data-part="plank-03" position="-1.346 0.003 -2" rotation="0 0 0" material="color:#BFA081; roughness:0.86; metalness:0" width="0.012" height="0.004" depth="3.96"></a-box>
+<a-box data-part="plank-04" position="-0.9615 0.003 -2" rotation="0 0 0" material="color:#BFA081; roughness:0.86; metalness:0" width="0.012" height="0.004" depth="3.96"></a-box>
+<a-box data-part="plank-05" position="-0.5769 0.003 -2" rotation="0 0 0" material="color:#BFA081; roughness:0.86; metalness:0" width="0.012" height="0.004" depth="3.96"></a-box>
+<a-box data-part="plank-06" position="-0.1923 0.003 -2" rotation="0 0 0" material="color:#BFA081; roughness:0.86; metalness:0" width="0.012" height="0.004" depth="3.96"></a-box>
+<a-box data-part="plank-07" position="0.1923 0.003 -2" rotation="0 0 0" material="color:#BFA081; roughness:0.86; metalness:0" width="0.012" height="0.004" depth="3.96"></a-box>
+<a-box data-part="plank-08" position="0.5769 0.003 -2" rotation="0 0 0" material="color:#BFA081; roughness:0.86; metalness:0" width="0.012" height="0.004" depth="3.96"></a-box>
+<a-box data-part="plank-09" position="0.9615 0.003 -2" rotation="0 0 0" material="color:#BFA081; roughness:0.86; metalness:0" width="0.012" height="0.004" depth="3.96"></a-box>
+<a-box data-part="plank-10" position="1.346 0.003 -2" rotation="0 0 0" material="color:#BFA081; roughness:0.86; metalness:0" width="0.012" height="0.004" depth="3.96"></a-box>
+<a-box data-part="plank-11" position="1.731 0.003 -2" rotation="0 0 0" material="color:#BFA081; roughness:0.86; metalness:0" width="0.012" height="0.004" depth="3.96"></a-box>
+<a-box data-part="plank-12" position="2.115 0.003 -2" rotation="0 0 0" material="color:#BFA081; roughness:0.86; metalness:0" width="0.012" height="0.004" depth="3.96"></a-box>
+<a-box id="backWall" position="0 1.5 -4" rotation="0 0 0" material="color:#E7DFD2; roughness:0.86; metalness:0" class="wallTone" width="5" height="3" depth="0.08"></a-box>
+<a-box data-part="leftWall" position="-2.5 1.5 -2" rotation="0 0 0" material="color:#D9D6CB; roughness:0.86; metalness:0" width="0.08" height="3" depth="4"></a-box>
+<a-box data-part="rightWall" position="2.5 1.5 -2" rotation="0 0 0" material="color:#D9D6CB; roughness:0.86; metalness:0" width="0.08" height="3" depth="4"></a-box>
+<a-box data-part="skirting-back" position="0 0.065 -3.94" rotation="0 0 0" material="color:#F4EEE4; roughness:0.86; metalness:0" width="4.92" height="0.13" depth="0.08"></a-box>
+<a-box data-part="skirting-left" position="-2.44 0.065 -2" rotation="0 0 0" material="color:#F4EEE4; roughness:0.86; metalness:0" width="0.07" height="0.13" depth="3.91"></a-box>
+<a-box data-part="skirting-right" position="2.44 0.065 -2" rotation="0 0 0" material="color:#F4EEE4; roughness:0.86; metalness:0" width="0.07" height="0.13" depth="3.91"></a-box>
+<a-box data-part="sofa-plinth" position="0 0.2 -3.4" rotation="0 0 0" material="color:#795639; roughness:0.86; metalness:0" width="2.53" height="0.2" depth="0.83"></a-box>
+<a-entity data-part="sofa-leg" position="-1.06 0.105 -3.71" rotation="0 0 0" material="color:#49392D; roughness:0.86; metalness:0" geometry="primitive:cylinder; radius:0.045; radiusBottom:0.045; radiusTop:0.045; height:0.21; segmentsRadial:24"></a-entity>
+<a-entity data-part="sofa-leg" position="-1.06 0.105 -3.07" rotation="0 0 0" material="color:#49392D; roughness:0.86; metalness:0" geometry="primitive:cylinder; radius:0.045; radiusBottom:0.045; radiusTop:0.045; height:0.21; segmentsRadial:24"></a-entity>
+<a-entity data-part="sofa-leg" position="1.06 0.105 -3.71" rotation="0 0 0" material="color:#49392D; roughness:0.86; metalness:0" geometry="primitive:cylinder; radius:0.045; radiusBottom:0.045; radiusTop:0.045; height:0.21; segmentsRadial:24"></a-entity>
+<a-entity data-part="sofa-leg" position="1.06 0.105 -3.07" rotation="0 0 0" material="color:#49392D; roughness:0.86; metalness:0" geometry="primitive:cylinder; radius:0.045; radiusBottom:0.045; radiusTop:0.045; height:0.21; segmentsRadial:24"></a-entity>
+<a-box data-part="sofa-seatbase" position="0 0.38 -3.4" rotation="0 0 0" material="color:#D5C3AD; roughness:0.86; metalness:0" class="sofaTone" width="2.55" height="0.34" depth="0.88"></a-box>
+<a-box data-part="sofa-back" position="0 0.78 -3.76" rotation="0 0 0" material="color:#D5C3AD; roughness:0.86; metalness:0" class="sofaTone" width="2.58" height="0.76" depth="0.23"></a-box>
+<a-box data-part="sofa-arm" position="-1.18 0.62 -3.37" rotation="0 0 0" material="color:#D5C3AD; roughness:0.86; metalness:0" class="sofaTone" width="0.25" height="0.51" depth="0.89"></a-box>
+<a-box data-part="sofa-arm" position="1.18 0.62 -3.37" rotation="0 0 0" material="color:#D5C3AD; roughness:0.86; metalness:0" class="sofaTone" width="0.25" height="0.51" depth="0.89"></a-box>
+<a-box data-part="sofa-seat-cushion-0" position="-0.72 0.57 -3.31" rotation="0 0 0" material="color:#E5D1B8; roughness:0.86; metalness:0" class="sofaCushion" width="0.69" height="0.17" depth="0.69"></a-box>
+<a-box data-part="sofa-back-cushion-0" position="-0.72 0.87 -3.61" rotation="-7 0 0" material="color:#E5D1B8; roughness:0.86; metalness:0" class="sofaCushion" width="0.68" height="0.53" depth="0.2"></a-box>
+<a-box data-part="sofa-seat-cushion-1" position="0 0.57 -3.31" rotation="0 0 0" material="color:#E5D1B8; roughness:0.86; metalness:0" class="sofaCushion" width="0.69" height="0.17" depth="0.69"></a-box>
+<a-box data-part="sofa-back-cushion-1" position="0 0.87 -3.61" rotation="-7 0 0" material="color:#E5D1B8; roughness:0.86; metalness:0" class="sofaCushion" width="0.68" height="0.53" depth="0.2"></a-box>
+<a-box data-part="sofa-seat-cushion-2" position="0.72 0.57 -3.31" rotation="0 0 0" material="color:#E5D1B8; roughness:0.86; metalness:0" class="sofaCushion" width="0.69" height="0.17" depth="0.69"></a-box>
+<a-box data-part="sofa-back-cushion-2" position="0.72 0.87 -3.61" rotation="-7 0 0" material="color:#E5D1B8; roughness:0.86; metalness:0" class="sofaCushion" width="0.68" height="0.53" depth="0.2"></a-box>
+<a-box data-part="sofa-pillow" position="-0.86 0.82 -3.48" rotation="8 0 -10" material="color:#B65D48; roughness:0.86; metalness:0" class="accentTone" width="0.32" height="0.33" depth="0.16"></a-box>
+<a-box data-part="sofa-pillow" position="0.86 0.82 -3.48" rotation="8 0 10" material="color:#B65D48; roughness:0.86; metalness:0" class="accentTone" width="0.32" height="0.33" depth="0.16"></a-box>
+<a-box data-part="sofa-center-pillow" position="0 0.84 -3.49" rotation="8 0 -5" material="color:#87917A; roughness:0.86; metalness:0" class="secondaryTone" width="0.38" height="0.3" depth="0.16"></a-box>
+<a-entity data-part="tabletop" position="0 0.47 -2.49" rotation="0 0 0" material="color:#8E6545; roughness:0.86; metalness:0" class="tableTone" geometry="primitive:cylinder; radius:0.6; radiusBottom:0.6; radiusTop:0.6; height:0.095; segmentsRadial:24"></a-entity>
+<a-entity data-part="tablebase" position="0 0.06 -2.49" rotation="0 0 0" material="color:#604733; roughness:0.86; metalness:0" geometry="primitive:cylinder; radius:0.34; radiusBottom:0.34; radiusTop:0.34; height:0.11; segmentsRadial:24"></a-entity>
+<a-entity data-part="tablestem" position="0 0.26 -2.49" rotation="0 0 0" material="color:#604733; roughness:0.86; metalness:0" geometry="primitive:cylinder; radius:0.105; radiusBottom:0.105; radiusTop:0.105; height:0.37; segmentsRadial:24"></a-entity>
+<a-box data-part="book-bottom" position="-0.2 0.54 -2.42" rotation="0 -14 0" material="color:#E1D5BC; roughness:0.86; metalness:0" width="0.28" height="0.045" depth="0.21"></a-box>
+<a-box data-part="book-top" position="-0.19 0.58 -2.42" rotation="0 -10 0" material="color:#61775E; roughness:0.86; metalness:0" width="0.24" height="0.035" depth="0.17"></a-box>
+<a-entity data-part="vase" position="0.22 0.6 -2.52" rotation="0 0 0" material="color:#D5C3AA; roughness:0.86; metalness:0" geometry="primitive:cylinder; radius:0.105; radiusBottom:0.105; radiusTop:0.07; height:0.2; segmentsRadial:24"></a-entity>
+<a-entity data-part="vase-stem" position="0.22 0.78 -2.52" rotation="0 0 0" material="color:#53694C; roughness:0.86; metalness:0" geometry="primitive:cylinder; radius:0.012; radiusBottom:0.012; radiusTop:0.012; height:0.18; segmentsRadial:24"></a-entity>
+<a-box data-part="console-body" position="-2.18 0.51 -2.65" rotation="0 0 0" material="color:#A67B52; roughness:0.86; metalness:0" class="woodTone" width="0.45" height="0.68" depth="1.32"></a-box>
+<a-box data-part="console-top" position="-2.17 0.88 -2.65" rotation="0 0 0" material="color:#8A6449; roughness:0.86; metalness:0" class="tableTone" width="0.51" height="0.075" depth="1.38"></a-box>
+<a-entity data-part="console-leg" position="-2.33 0.11 -3.17" rotation="0 0 0" material="color:#5C4634; roughness:0.86; metalness:0" geometry="primitive:cylinder; radius:0.032; radiusBottom:0.032; radiusTop:0.032; height:0.22; segmentsRadial:24"></a-entity>
+<a-entity data-part="console-leg" position="-2.04 0.11 -3.17" rotation="0 0 0" material="color:#5C4634; roughness:0.86; metalness:0" geometry="primitive:cylinder; radius:0.032; radiusBottom:0.032; radiusTop:0.032; height:0.22; segmentsRadial:24"></a-entity>
+<a-entity data-part="console-leg" position="-2.33 0.11 -2.13" rotation="0 0 0" material="color:#5C4634; roughness:0.86; metalness:0" geometry="primitive:cylinder; radius:0.032; radiusBottom:0.032; radiusTop:0.032; height:0.22; segmentsRadial:24"></a-entity>
+<a-entity data-part="console-leg" position="-2.04 0.11 -2.13" rotation="0 0 0" material="color:#5C4634; roughness:0.86; metalness:0" geometry="primitive:cylinder; radius:0.032; radiusBottom:0.032; radiusTop:0.032; height:0.22; segmentsRadial:24"></a-entity>
+<a-box data-part="console-front" position="-1.94 0.51 -3.1" rotation="0 0 0" material="color:#B38B63; roughness:0.86; metalness:0" class="woodTone" width="0.026" height="0.58" depth="0.41"></a-box>
+<a-box data-part="console-handle" position="-1.91 0.54 -3.1" rotation="0 0 0" material="color:#3F423B; roughness:0.86; metalness:0" width="0.035" height="0.035" depth="0.14"></a-box>
+<a-box data-part="console-front" position="-1.94 0.51 -2.65" rotation="0 0 0" material="color:#B38B63; roughness:0.86; metalness:0" class="woodTone" width="0.026" height="0.58" depth="0.41"></a-box>
+<a-box data-part="console-handle" position="-1.91 0.54 -2.65" rotation="0 0 0" material="color:#3F423B; roughness:0.86; metalness:0" width="0.035" height="0.035" depth="0.14"></a-box>
+<a-box data-part="console-front" position="-1.94 0.51 -2.2" rotation="0 0 0" material="color:#B38B63; roughness:0.86; metalness:0" class="woodTone" width="0.026" height="0.58" depth="0.41"></a-box>
+<a-box data-part="console-handle" position="-1.91 0.54 -2.2" rotation="0 0 0" material="color:#3F423B; roughness:0.86; metalness:0" width="0.035" height="0.035" depth="0.14"></a-box>
+<a-box data-part="console-book-0" position="-2.16 1.07 -3.09" rotation="0 0 0" material="color:#A85C45; roughness:0.86; metalness:0" width="0.23" height="0.29" depth="0.071"></a-box>
+<a-box data-part="console-book-1" position="-2.16 1.045 -2.99" rotation="0 0 0" material="color:#E2D4BB; roughness:0.86; metalness:0" width="0.23" height="0.24" depth="0.071"></a-box>
+<a-box data-part="console-book-2" position="-2.16 1.085 -2.9" rotation="0 0 0" material="color:#597364; roughness:0.86; metalness:0" width="0.23" height="0.32" depth="0.071"></a-box>
+<a-box data-part="console-book-3" position="-2.16 1.04 -2.79" rotation="0 0 0" material="color:#B49873; roughness:0.86; metalness:0" width="0.23" height="0.23" depth="0.071"></a-box>
+<a-entity data-part="console-bowl" position="-2.18 0.96 -2.17" rotation="0 0 0" material="color:#E3D5BF; roughness:0.86; metalness:0" geometry="primitive:cylinder; radius:0.16; radiusBottom:0.16; radiusTop:0.21; height:0.11; segmentsRadial:24"></a-entity>
+<a-entity data-part="lamp-base" position="-2.05 0.045 -3.48" rotation="0 0 0" material="color:#494238; roughness:0.86; metalness:0" geometry="primitive:cylinder; radius:0.24; radiusBottom:0.24; radiusTop:0.24; height:0.085; segmentsRadial:24"></a-entity>
+<a-entity data-part="lamp-pole" position="-2.05 0.84 -3.48" rotation="0 0 0" material="color:#625340; roughness:0.86; metalness:0" geometry="primitive:cylinder; radius:0.026; radiusBottom:0.026; radiusTop:0.026; height:1.58; segmentsRadial:24"></a-entity>
+<a-entity data-part="lamp-shade" position="-2.05 1.67 -3.48" rotation="0 0 0" material="color:#E8DCC8; roughness:0.86; metalness:0" class="lampTone" geometry="primitive:cylinder; radius:0.29; radiusBottom:0.29; radiusTop:0.2; height:0.34; segmentsRadial:24"></a-entity>
+<a-entity data-part="plant-pot" position="2.04 0.21 -3.42" rotation="0 0 0" material="color:#AD7959; roughness:0.86; metalness:0" class="plantPot" geometry="primitive:cylinder; radius:0.23; radiusBottom:0.23; radiusTop:0.3; height:0.42; segmentsRadial:24"></a-entity>
+<a-entity data-part="plant-soil" position="2.04 0.422 -3.42" rotation="0 0 0" material="color:#55483A; roughness:0.86; metalness:0" geometry="primitive:cylinder; radius:0.26; radiusBottom:0.26; radiusTop:0.26; height:0.025; segmentsRadial:24"></a-entity>
+<a-entity data-part="plant-stem-0" position="1.975 0.735 -3.49" rotation="0 0 -10" material="color:#58714C; roughness:0.86; metalness:0" geometry="primitive:cylinder; radius:0.017; radiusBottom:0.017; radiusTop:0.017; height:0.61; segmentsRadial:24"></a-entity>
+<a-sphere data-part="plant-leaf-0" position="1.91 1.05 -3.56" rotation="15 0 -25" material="color:#66805A; roughness:0.86; metalness:0" radius="1" scale="0.13 0.29 0.08" segments-width="20" segments-height="12"></a-sphere>
+<a-entity data-part="plant-stem-1" position="2.12 0.675 -3.47" rotation="0 0 8.8" material="color:#58714C; roughness:0.86; metalness:0" geometry="primitive:cylinder; radius:0.017; radiusBottom:0.017; radiusTop:0.017; height:0.49; segmentsRadial:24"></a-entity>
+<a-sphere data-part="plant-leaf-1" position="2.2 0.93 -3.52" rotation="15 0 22" material="color:#66805A; roughness:0.86; metalness:0" radius="1" scale="0.13 0.29 0.08" segments-width="20" segments-height="12"></a-sphere>
+<a-entity data-part="plant-stem-2" position="1.955 0.735 -3.36" rotation="0 0 -14" material="color:#58714C; roughness:0.86; metalness:0" geometry="primitive:cylinder; radius:0.017; radiusBottom:0.017; radiusTop:0.017; height:0.61; segmentsRadial:24"></a-entity>
+<a-sphere data-part="plant-leaf-2" position="1.87 1.05 -3.3" rotation="15 0 -35" material="color:#66805A; roughness:0.86; metalness:0" radius="1" scale="0.13 0.29 0.08" segments-width="20" segments-height="12"></a-sphere>
+<a-entity data-part="plant-stem-3" position="2.105 0.675 -3.335" rotation="0 0 12.4" material="color:#58714C; roughness:0.86; metalness:0" geometry="primitive:cylinder; radius:0.017; radiusBottom:0.017; radiusTop:0.017; height:0.49; segmentsRadial:24"></a-entity>
+<a-sphere data-part="plant-leaf-3" position="2.17 0.93 -3.25" rotation="15 0 31" material="color:#66805A; roughness:0.86; metalness:0" radius="1" scale="0.13 0.29 0.08" segments-width="20" segments-height="12"></a-sphere>
+<a-entity data-part="plant-stem-4" position="2.04 0.735 -3.42" rotation="0 0 0" material="color:#58714C; roughness:0.86; metalness:0" geometry="primitive:cylinder; radius:0.017; radiusBottom:0.017; radiusTop:0.017; height:0.61; segmentsRadial:24"></a-entity>
+<a-sphere data-part="plant-leaf-4" position="2.04 1.05 -3.42" rotation="15 0 0" material="color:#66805A; roughness:0.86; metalness:0" radius="1" scale="0.13 0.29 0.08" segments-width="20" segments-height="12"></a-sphere>
+<a-entity data-part="plant-stem-5" position="2.04 0.675 -3.44" rotation="0 0 5.6" material="color:#58714C; roughness:0.86; metalness:0" geometry="primitive:cylinder; radius:0.017; radiusBottom:0.017; radiusTop:0.017; height:0.49; segmentsRadial:24"></a-entity>
+<a-sphere data-part="plant-leaf-5" position="2.04 0.93 -3.46" rotation="15 0 14" material="color:#66805A; roughness:0.86; metalness:0" radius="1" scale="0.13 0.29 0.08" segments-width="20" segments-height="12"></a-sphere>
+<a-box data-part="art-frame-0" position="-0.76 2.06 -3.935" rotation="0 0 0" material="color:#795B42; roughness:0.86; metalness:0" width="0.62" height="0.79" depth="0.05"></a-box>
+<a-box data-part="art-paper-0" position="-0.76 2.06 -3.904" rotation="0 0 0" material="color:#F4E9D7; roughness:0.86; metalness:0" width="0.55" height="0.72" depth="0.015"></a-box>
+<a-box data-part="art-block-0" position="-0.85 2.09 -3.891" rotation="0 0 -13" material="color:#B65D48; roughness:0.86; metalness:0" class="accentTone" width="0.24" height="0.41" depth="0.009"></a-box>
+<a-box data-part="art-small-0" position="-0.66 1.94 -3.887" rotation="0 0 12" material="color:#87917A; roughness:0.86; metalness:0" class="secondaryTone" width="0.22" height="0.2" depth="0.01"></a-box>
+<a-box data-part="art-frame-1" position="0 2.06 -3.935" rotation="0 0 0" material="color:#795B42; roughness:0.86; metalness:0" width="0.62" height="0.79" depth="0.05"></a-box>
+<a-box data-part="art-paper-1" position="0 2.06 -3.904" rotation="0 0 0" material="color:#F4E9D7; roughness:0.86; metalness:0" width="0.55" height="0.72" depth="0.015"></a-box>
+<a-box data-part="art-block-1" position="-0.09 2.09 -3.891" rotation="0 0 13" material="color:#B65D48; roughness:0.86; metalness:0" class="accentTone" width="0.24" height="0.41" depth="0.009"></a-box>
+<a-box data-part="art-small-1" position="0.1 1.94 -3.887" rotation="0 0 12" material="color:#87917A; roughness:0.86; metalness:0" class="secondaryTone" width="0.22" height="0.2" depth="0.01"></a-box>
+<a-box data-part="art-frame-2" position="0.76 2.06 -3.935" rotation="0 0 0" material="color:#795B42; roughness:0.86; metalness:0" width="0.62" height="0.79" depth="0.05"></a-box>
+<a-box data-part="art-paper-2" position="0.76 2.06 -3.904" rotation="0 0 0" material="color:#F4E9D7; roughness:0.86; metalness:0" width="0.55" height="0.72" depth="0.015"></a-box>
+<a-box data-part="art-block-2" position="0.67 2.09 -3.891" rotation="0 0 -13" material="color:#B65D48; roughness:0.86; metalness:0" class="accentTone" width="0.24" height="0.41" depth="0.009"></a-box>
+<a-box data-part="art-small-2" position="0.86 1.94 -3.887" rotation="0 0 12" material="color:#87917A; roughness:0.86; metalness:0" class="secondaryTone" width="0.22" height="0.2" depth="0.01"></a-box>
+<a-box data-part="window-frame" position="2.445 1.91 -1.43" rotation="0 0 0" material="color:#795E47; roughness:0.86; metalness:0" width="0.06" height="1.36" depth="1.54"></a-box>
+<a-box data-part="window-pane" position="2.405 1.91 -1.43" rotation="0 0 0" material="color:#C7DFE2; roughness:0.86; metalness:0" width="0.045" height="1.23" depth="1.41"></a-box>
+<a-box data-part="window-vertical" position="2.37 1.91 -1.43" rotation="0 0 0" material="color:#F6F1E7; roughness:0.86; metalness:0" width="0.055" height="1.27" depth="0.048"></a-box>
+<a-box data-part="window-vertical" position="2.37 1.91 -2.12" rotation="0 0 0" material="color:#F6F1E7; roughness:0.86; metalness:0" width="0.055" height="1.27" depth="0.048"></a-box>
+<a-box data-part="window-vertical" position="2.37 1.91 -0.74" rotation="0 0 0" material="color:#F6F1E7; roughness:0.86; metalness:0" width="0.055" height="1.27" depth="0.048"></a-box>
+<a-box data-part="window-horizontal" position="2.37 1.91 -1.43" rotation="0 0 0" material="color:#F6F1E7; roughness:0.86; metalness:0" width="0.055" height="0.055" depth="1.46"></a-box>
+<a-box data-part="window-sill" position="2.35 1.24 -1.43" rotation="0 0 0" material="color:#A67B52; roughness:0.86; metalness:0" width="0.17" height="0.08" depth="1.59"></a-box>
+<a-entity id="rug">
+<a-box data-part="rug-border" position="0 0.018 -2.35" rotation="0 0 0" material="color:#B8A58E; roughness:0.86; metalness:0" class="rugBorder" width="3.38" height="0.026" depth="2.42"></a-box>
+<a-box data-part="rug-inset" position="0 0.035 -2.35" rotation="0 0 0" material="color:#E8DAC6; roughness:0.86; metalness:0" class="rugTone" width="3.22" height="0.018" depth="2.26"></a-box>
+<a-box data-part="rug-stripe-0" position="0 0.046 -3.32" rotation="0 0 0" material="color:#D3BA9F; roughness:0.86; metalness:0" class="rugStripe" width="3.15" height="0.003" depth="0.013"></a-box>
+<a-box data-part="rug-stripe-1" position="0 0.046 -3" rotation="0 0 0" material="color:#D3BA9F; roughness:0.86; metalness:0" class="rugStripe" width="3.15" height="0.003" depth="0.013"></a-box>
+<a-box data-part="rug-stripe-2" position="0 0.046 -2.68" rotation="0 0 0" material="color:#D3BA9F; roughness:0.86; metalness:0" class="rugStripe" width="3.15" height="0.003" depth="0.013"></a-box>
+<a-box data-part="rug-stripe-3" position="0 0.046 -2.36" rotation="0 0 0" material="color:#D3BA9F; roughness:0.86; metalness:0" class="rugStripe" width="3.15" height="0.003" depth="0.013"></a-box>
+<a-box data-part="rug-stripe-4" position="0 0.046 -2.04" rotation="0 0 0" material="color:#D3BA9F; roughness:0.86; metalness:0" class="rugStripe" width="3.15" height="0.003" depth="0.013"></a-box>
+<a-box data-part="rug-stripe-5" position="0 0.046 -1.72" rotation="0 0 0" material="color:#D3BA9F; roughness:0.86; metalness:0" class="rugStripe" width="3.15" height="0.003" depth="0.013"></a-box>
+<a-box data-part="rug-stripe-6" position="0 0.046 -1.4" rotation="0 0 0" material="color:#D3BA9F; roughness:0.86; metalness:0" class="rugStripe" width="3.15" height="0.003" depth="0.013"></a-box>
 </a-entity>
-<a-camera id="view" position="0 1.6 0" look-controls="magicWindowTrackingEnabled:false" wasd-controls="acceleration: 18">
-</a-camera>
-</a-scene>
-<script>
-function color(c){document.querySelectorAll('.chairColor').forEach(e=>e.setAttribute('color',c));}
-function moveChair(x){document.querySelector('#chair').setAttribute('position',{x:x,y:0,z:-2});}
-function wall(c){document.querySelector('#backWall').setAttribute('color',c);}
-function preset(p){if(p==='A'){color('#B65D48');moveChair(-1.25);wall('#E8DCC8');}else{color('#32677A');moveChair(1.25);wall('#A8BBA2');}}
-function resetRoom(){color('#D94B45');moveChair(0);wall('#E7DFD2');}
-const scene=document.querySelector('a-scene'), view=document.querySelector('#view');
-const enter=document.querySelector('#enter'), exit=document.querySelector('#exit'), recenter=document.querySelector('#recenter'), statusEl=document.querySelector('#status');
-scene.addEventListener('loaded',()=>{
- const T=AFRAME.THREE,renderer=scene.renderer,stereo=new T.StereoCamera();stereo.eyeSep=0.064;stereo.aspect=0.5;
- const original=renderer.render.bind(renderer),size=new T.Vector2();let active=false,saved,raw=null,reference=null,timer;
+<a-entity id="chair" position="0 0 -2">
+<a-entity data-part="chair-leg" position="-0.31 0.18 -0.31" rotation="0 0 0" material="color:#654B37; roughness:0.86; metalness:0" geometry="primitive:cylinder; radius:0.035; radiusBottom:0.035; radiusTop:0.035; height:0.36; segmentsRadial:24"></a-entity>
+<a-entity data-part="chair-leg" position="-0.31 0.18 0.31" rotation="0 0 0" material="color:#654B37; roughness:0.86; metalness:0" geometry="primitive:cylinder; radius:0.035; radiusBottom:0.035; radiusTop:0.035; height:0.36; segmentsRadial:24"></a-entity>
+<a-entity data-part="chair-leg" position="0.31 0.18 -0.31" rotation="0 0 0" material="color:#654B37; roughness:0.86; metalness:0" geometry="primitive:cylinder; radius:0.035; radiusBottom:0.035; radiusTop:0.035; height:0.36; segmentsRadial:24"></a-entity>
+<a-entity data-part="chair-leg" position="0.31 0.18 0.31" rotation="0 0 0" material="color:#654B37; roughness:0.86; metalness:0" geometry="primitive:cylinder; radius:0.035; radiusBottom:0.035; radiusTop:0.035; height:0.36; segmentsRadial:24"></a-entity>
+<a-box data-part="chair-frame" position="0 0.38 0" rotation="0 0 0" material="color:#745137; roughness:0.86; metalness:0" width="0.82" height="0.17" depth="0.8"></a-box>
+<a-box data-part="chair-seat" position="0 0.51 0.035" rotation="0 0 0" material="color:#D94B45; roughness:0.86; metalness:0" class="chairColor" width="0.7" height="0.18" depth="0.69"></a-box>
+<a-box data-part="chair-back" position="0 0.91 -0.33" rotation="-8 0 0" material="color:#D94B45; roughness:0.86; metalness:0" class="chairColor" width="0.76" height="0.84" depth="0.19"></a-box>
+<a-box data-part="chair-arm" position="-0.385 0.68 0.045" rotation="0 0 0" material="color:#D94B45; roughness:0.86; metalness:0" class="chairColor" width="0.16" height="0.18" depth="0.68"></a-box>
+<a-box data-part="chair-arm-post" position="-0.385 0.51 0.19" rotation="0 0 0" material="color:#745137; roughness:0.86; metalness:0" width="0.08" height="0.34" depth="0.11"></a-box>
+<a-box data-part="chair-arm" position="0.385 0.68 0.045" rotation="0 0 0" material="color:#D94B45; roughness:0.86; metalness:0" class="chairColor" width="0.16" height="0.18" depth="0.68"></a-box>
+<a-box data-part="chair-arm-post" position="0.385 0.51 0.19" rotation="0 0 0" material="color:#745137; roughness:0.86; metalness:0" width="0.08" height="0.34" depth="0.11"></a-box>
+<a-box data-part="chair-pillow" position="0 0.82 -0.19" rotation="-4 0 4" material="color:#E9D7C1; roughness:0.86; metalness:0" class="chairPillow" width="0.35" height="0.32" depth="0.15"></a-box>
+</a-entity>
+<a-camera id="view" position="0 1.6 0.37" rotation="-5 0 0" camera="fov:70; near:0.05" look-controls="magicWindowTrackingEnabled:false" wasd-controls="acceleration: 18"></a-camera>
+
+</a-scene><script>
+const PALETTES={"Base":{"wallTone":"#E7DFD2","chairColor":"#D94B45","sofaTone":"#D5C3AD","sofaCushion":"#E5D1B8","accentTone":"#B65D48","secondaryTone":"#87917A","rugTone":"#E8DAC6","rugBorder":"#B8A58E","rugStripe":"#D3BA9F","tableTone":"#8E6545","woodTone":"#A67B52","chairPillow":"#E9D7C1","plantPot":"#AD7959","lampTone":"#E8DCC8"},"A":{"wallTone":"#E8DCC8","chairColor":"#B65D48","sofaTone":"#D9BFA4","sofaCushion":"#EAD4B9","accentTone":"#B65D48","secondaryTone":"#8B9678","rugTone":"#E6CBB0","rugBorder":"#A67C5C","rugStripe":"#C99472","tableTone":"#986A46","woodTone":"#B58A60","chairPillow":"#EADAC4","plantPot":"#BB8864","lampTone":"#F0DDC0"},"B":{"wallTone":"#A8BBA2","chairColor":"#32677A","sofaTone":"#A8AFAA","sofaCushion":"#D0D8CE","accentTone":"#32677A","secondaryTone":"#738A73","rugTone":"#C6D2C4","rugBorder":"#718C86","rugStripe":"#9BAC9B","tableTone":"#665D50","woodTone":"#8C8C76","chairPillow":"#D8E2D6","plantPot":"#8A9A88","lampTone":"#E6E8D8"}};
+const paletteNames={Base:'Original / furnished baseline',A:'A / Warm terracotta + sand',B:'B / Calm petrol + sage'};
+let current='A',evening=false,rugVisible=true;
+function setClassColor(cls,c){document.querySelectorAll('.'+cls).forEach(e=>e.setAttribute('material','color',c));}
+function color(c){setClassColor('chairColor',c);}
+function moveChair(x){let e=document.querySelector('#chair');e.setAttribute('position',{x:x,y:0,z:-2});e.setAttribute('rotation',{x:0,y:x<0?12:x>0?-12:0,z:0});}
+function wall(c){setClassColor('wallTone',c);}
+function applyPalette(p){Object.entries(PALETTES[p]).forEach(([cls,c])=>setClassColor(cls,c));}
+function preset(p){if(!PALETTES[p])return;current=p;applyPalette(p);moveChair(p==='A'?-1.25:p==='B'?1.25:0);document.querySelectorAll('[data-preset]').forEach(b=>b.classList.toggle('active',b.dataset.preset===p));document.querySelector('#detail').textContent=paletteNames[p];}
+function setLighting(night){evening=night;document.querySelector('#ambient').setAttribute('light','intensity',night?.39:.70);document.querySelector('#ambient').setAttribute('light','color',night?'#F5D3AA':'#F7EEDA');document.querySelector('#key').setAttribute('light','intensity',night?.58:1.06);document.querySelector('#lightBtn').textContent=night?'Daylight':'Evening';}
+function toggleLight(){setLighting(!evening)}
+function setRug(v){rugVisible=v;document.querySelector('#rug').setAttribute('visible',v);document.querySelector('#rugBtn').textContent=v?'Hide rug':'Show rug';}
+function toggleRug(){setRug(!rugVisible)}
+function resetRoom(){preset('Base');setLighting(false);setRug(true);}
+const scene=document.querySelector('a-scene'),view=document.querySelector('#view'),enter=document.querySelector('#enter'),exit=document.querySelector('#exit'),recenter=document.querySelector('#recenter'),statusEl=document.querySelector('#status');
+function ready(){
+ const T=AFRAME.THREE,renderer=scene.renderer,stereo=new T.StereoCamera();stereo.eyeSep=.064;stereo.aspect=.5;
+ const original=renderer.render.bind(renderer),size=new T.Vector2();let active=false,saved,raw=null,reference=null,timer,received=false;
  const euler=new T.Euler(),q=new T.Quaternion(),z=new T.Vector3(0,0,1),fix=new T.Quaternion(-Math.sqrt(.5),0,0,Math.sqrt(.5));const rad=T.MathUtils.degToRad;
- function orientation(e){if(e.alpha==null||e.beta==null||e.gamma==null)return;const angle=screen.orientation?.angle??window.orientation??0;euler.set(rad(e.beta),rad(e.alpha),-rad(e.gamma),'YXZ');raw=new T.Quaternion().setFromEuler(euler).multiply(fix).multiply(q.setFromAxisAngle(z,-rad(angle)));if(!reference){reference=raw.clone();clearTimeout(timer);statusEl.textContent='Tracking active';}view.object3D.quaternion.copy(saved.rotation).multiply(reference.clone().invert().multiply(raw));}
+ function orientation(e){if(!active||e.alpha==null||e.beta==null||e.gamma==null)return;const angle=screen.orientation?.angle??window.orientation??0;euler.set(rad(e.beta),rad(e.alpha),-rad(e.gamma),'YXZ');raw=new T.Quaternion().setFromEuler(euler).multiply(fix).multiply(q.setFromAxisAngle(z,-rad(angle)));if(!reference){reference=raw.clone();received=true;clearTimeout(timer);statusEl.textContent='Tracking active (3DoF rotation)';}view.object3D.quaternion.copy(saved.rotation).multiply(reference.clone().invert().multiply(raw));}
  renderer.render=function(world,camera){if(!active||camera!==scene.camera)return original(world,camera);camera.updateMatrixWorld(true);stereo.update(camera);renderer.getSize(size);const w=Math.floor(size.x/2),h=size.y;renderer.setScissorTest(true);renderer.setViewport(0,0,w,h);renderer.setScissor(0,0,w,h);original(world,stereo.cameraL);renderer.setViewport(w,0,size.x-w,h);renderer.setScissor(w,0,size.x-w,h);original(world,stereo.cameraR);renderer.setScissorTest(false);renderer.setViewport(0,0,size.x,h);};
- enter.onclick=async()=>{if(!window.isSecureContext){statusEl.textContent='Use HTTPS for sensors';return;}if(!window.DeviceOrientationEvent){statusEl.textContent='Orientation unavailable';return;}try{if(typeof DeviceOrientationEvent.requestPermission==='function'&&await DeviceOrientationEvent.requestPermission()!=='granted'){statusEl.textContent='Permission denied';return;}}catch(e){statusEl.textContent='Sensor permission failed';return;}saved={rotation:view.object3D.quaternion.clone()};reference=null;raw=null;view.setAttribute('look-controls','enabled',false);view.setAttribute('wasd-controls','enabled',false);active=true;document.querySelector('#design').hidden=true;enter.hidden=true;exit.hidden=false;recenter.hidden=false;statusEl.textContent='Waiting for sensor data; hold phone horizontally';window.addEventListener('deviceorientation',orientation);timer=setTimeout(()=>{if(!reference)statusEl.textContent='No motion sensor data received; tracking not verified';},4000);};
- recenter.onclick=()=>{if(raw)reference=raw.clone();};
- exit.onclick=()=>{active=false;clearTimeout(timer);window.removeEventListener('deviceorientation',orientation);view.object3D.quaternion.copy(saved.rotation);view.setAttribute('look-controls','enabled',true);view.setAttribute('wasd-controls','enabled',true);document.querySelector('#design').hidden=false;enter.hidden=false;exit.hidden=true;recenter.hidden=true;statusEl.textContent='Normal view';};
-});
-</script>
-</body>
-</html>
+ enter.onclick=async()=>{if(active)return;let canTrack=window.isSecureContext&&!!window.DeviceOrientationEvent;try{if(canTrack&&typeof DeviceOrientationEvent.requestPermission==='function'&&await DeviceOrientationEvent.requestPermission()!=='granted')canTrack=false;}catch(e){canTrack=false;}saved={rotation:view.object3D.quaternion.clone()};reference=null;raw=null;received=false;view.setAttribute('look-controls','enabled',false);view.setAttribute('wasd-controls','enabled',false);active=true;document.body.classList.add('vr');document.querySelector('#design').hidden=true;enter.hidden=true;exit.hidden=false;recenter.hidden=false;statusEl.textContent=canTrack?'Stereo active; waiting for sensors':'Stereo active; orientation unavailable';if(canTrack){window.addEventListener('deviceorientation',orientation);timer=setTimeout(()=>{if(!received)statusEl.textContent='No motion sensor data received; tracking not verified';},4000);}};
+ recenter.onclick=()=>{if(raw){reference=raw.clone();saved.rotation=view.object3D.quaternion.clone();statusEl.textContent='Recentered (3DoF rotation)';}};
+ exit.onclick=()=>{if(!active)return;active=false;clearTimeout(timer);window.removeEventListener('deviceorientation',orientation);view.object3D.quaternion.copy(saved.rotation);view.setAttribute('look-controls','enabled',true);view.setAttribute('wasd-controls','enabled',true);document.body.classList.remove('vr');document.querySelector('#design').hidden=false;enter.hidden=false;exit.hidden=true;recenter.hidden=true;statusEl.textContent='Normal view';};
+ preset('A');enter.disabled=false;statusEl.textContent='Normal view · Choose a design';
+}
+if(scene.hasLoaded)ready();else scene.addEventListener('loaded',ready,{once:true});
+</script></body></html>
